@@ -1,0 +1,82 @@
+import beans.Magdalena;
+import data.AlmacenMagdalena;
+
+// Press Shift twice to open the Search Everywhere dialog and type `show whitespaces`,
+// then press Enter. You can now see whitespace characters in your code.
+public class Main {
+    public static void main(String[] args) {
+        // 1º PILAR FUNDAMENTAL DE LA POO = ENCAPSULACIÓN
+        Magdalena miMagdlena1 = new Magdalena("Magdalena grande");
+        Magdalena miMagdlena2 = new Magdalena("Magdalena pequeña");
+        System.out.println(miMagdlena2.getNombre());
+
+
+        AlmacenMagdalena miAlmacenMagdalenas1 =
+                new AlmacenMagdalena();
+        miAlmacenMagdalenas1.addMagdalena(miMagdlena1);
+        miAlmacenMagdalenas1.addMagdalena(miMagdlena2);
+        miAlmacenMagdalenas1.addMagdalena(miMagdlena1);
+        miAlmacenMagdalenas1.addMagdalena(miMagdlena2);
+        miAlmacenMagdalenas1.addMagdalena(miMagdlena1);
+
+        // AlmacenMagdalenas miAlmacenMagdalenas2 =
+        //       new AlmacenMagdalenas(miMagdlena1);
+
+
+    }
+}
+//////////////////
+package beans;
+
+public class Magdalena {
+    // 1º) ATRIBUTOS
+    private int id;
+    private String nombre;
+    private double precio;
+    private boolean hasChocolate;
+    // 2º) CONSTRUCTOR/RES
+    // 2.º: CONSTRUCTOR VACÍO
+    public Magdalena(){
+
+    }
+    public Magdalena(String nombre){
+        this.nombre = nombre;
+    }
+
+    public String getNombre() {
+        return this.nombre;
+    }
+    public void printNombre() {
+        System.out.println(this.nombre);
+    }
+    // 3º) MÉTODOS (FUNCIONES/PROCEDIMIENTOS)
+    // 3.1º)getter/setters
+    // fin
+}
+//////////////////
+package data;
+
+import beans.Magdalena;
+
+public class AlmacenMagdalena {
+    // 1º) ATRIBUTOS
+    private static final int SIZE = 5;
+    private Magdalena[] lstMagdalenas= new Magdalena[SIZE];
+    private static int contMagdalenas = -1;
+    // 2º) CONSTRUCTOR
+     /*public AlmacenMagdalenas(Magdalena magdalena){
+         contMagdalenas++;
+         this.lstMagdalenas[contMagdalenas] = magdalena;
+     }*/
+    public AlmacenMagdalena(String nombreMagdalena){
+
+    }
+    public AlmacenMagdalena(){
+
+    }
+    public void addMagdalena(Magdalena miMagdalena){
+        contMagdalenas++;
+        this.lstMagdalenas[contMagdalenas] = miMagdalena;
+    }
+
+}
