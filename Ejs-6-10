@@ -1,0 +1,126 @@
+import beans.Magdalena;
+import data.AlmacenMagdalenas;
+
+public class Main {
+    public static void main(String[] args) {
+
+        Magdalena miMagdlena1 = new Magdalena("Pistacho Boom!");
+        Magdalena miMagdlena2 = new Magdalena("Chocolate Sexy!");
+
+
+        AlmacenMagdalenas miAlmacenMagdalenas1 = new AlmacenMagdalenas();
+        miAlmacenMagdalenas1.addMagdalena(miMagdlena1);
+        miAlmacenMagdalenas1.addMagdalena(miMagdlena2);
+        miAlmacenMagdalenas1.addMagdalena(miMagdlena1);
+        miAlmacenMagdalenas1.addMagdalena(miMagdlena2);
+        miAlmacenMagdalenas1.addMagdalena(miMagdlena1);
+
+        Magdalena primera = miAlmacenMagdalenas1.getPrimera();
+        if (primera != null) {
+            System.out.println("la primera madalena es: " + primera.getNombre());
+        } else {
+            System.out.println("El almacén está vacío");
+        }
+
+        Magdalena ultima = miAlmacenMagdalenas1.getUltima();
+        if (ultima != null) {
+            System.out.println("la ultima madalena es: " + ultima.getNombre());
+        } else {
+            System.out.println("El almacén está vacío");
+        }
+
+        miAlmacenMagdalenas1.vaciarAlmacen();
+        System.out.println("el almacen acaba de ser vaciado");
+    }
+}
+
+/////////////////////////////////////////////////////////////////////
+
+package beans;
+
+public class Magdalena {
+
+    private int id;
+    private String nombre;
+    private double precio;
+    private boolean hasChocolate;
+
+    public Magdalena() {
+    }
+
+    public Magdalena(String nombre) {
+        this.nombre = nombre;
+    }
+
+    public String getNombre() {
+        return this.nombre;
+    }
+
+    public void printNombre() {
+        System.out.println(this.nombre);
+    }
+}
+
+///////////////////////////////////////////////////////////////////////
+
+package data;
+
+import beans.Magdalena;
+
+public class AlmacenMagdalenas {
+
+    private static final int SIZE = 5;
+    private Magdalena[] lstMagdalenas = new Magdalena[SIZE];
+    private int contMagdalenas = -1;   // YA NO ES STATIC
+
+    // CONSTRUCTOR 1
+    public AlmacenMagdalenas(Magdalena magdalena) {
+        addMagdalena(magdalena);
+    }
+
+    // CONSTRUCTOR 2
+    public AlmacenMagdalenas(String nombreMagdalena) {
+        addMagdalena(new Magdalena(nombreMagdalena));
+    }
+
+    // CONSTRUCTOR 3
+    public AlmacenMagdalenas() {
+    }
+
+    public void addMagdalena(Magdalena miMagdalena) {
+        if (contMagdalenas + 1 >= SIZE) {
+            System.out.println("El almacén está lleno, no se puede añadir más.");
+            return;
+        }
+        contMagdalenas++;
+        lstMagdalenas[contMagdalenas] = miMagdalena;
+    }
+
+    public boolean estaVacio() {
+        return contMagdalenas < 0;
+    }
+
+    public Magdalena getPrimera() {
+        if (estaVacio()) {
+            System.out.println("No hay primera magdalena, el almacen esta llenito");
+            return null;
+        }
+        return lstMagdalenas[0];
+    }
+
+    public Magdalena getUltima() {
+        if (estaVacio()) {
+            System.out.println("No hay última magdalena, el almacén esta vacío.");
+            return null;
+        }
+        return lstMagdalenas[contMagdalenas];
+    }
+
+    public void vaciarAlmacen() {
+        for (int i = 0; i < SIZE; i++) {
+            lstMagdalenas[i] = null;
+        }
+        contMagdalenas = -1;
+    }
+}
+
